@@ -1,10 +1,23 @@
 #MÓDULO INTEGRANTE 1: tabuleiro
-def criar_tabuleiro():
+#Variáveis globais
+#desenhos que representam cada uma das peças:
+peaos = ('♙','♟') 
+torres = ('♖', '♜')
+cavalos = ('♘', '♞')
+bispos = ('♗', '♝')
+damas = ('♕', '♛')
+reis = ('♔', '♚')
+
+#todas as peças separadas pelas cores
+pecas_pretas = ['♖', '♘', '♗', '♕', '♔', '♙'] 
+pecas_brancas = ['♜', '♞', '♝', '♛', '♚', '♟'] 
+
+def criar_tabuleiro() -> list:
     """
     Cria o tabuleiro 8x8 e posiciona todas as peças nas posições iniciais
     
     Parâmetros: 
-        bool
+        sem parâmetros
 
     Return: 
         tabuleiro
@@ -23,12 +36,12 @@ def criar_tabuleiro():
     return tabuleiro
 
 
-def mostrar_tabuleiro(tabuleiro): 
+def mostrar_tabuleiro(tabuleiro: list): 
     """
     Organiza o tabuleiro, colocando as casas brancas e pretas vazias nas posições corretas do tabuleiro
     
     Parâmetros: 
-        tabuleiro (lista)
+        tabuleiro (lista): matriz 8x8 do jogo
 
     Return:
         bool
@@ -70,13 +83,13 @@ def mostrar_tabuleiro(tabuleiro):
     print('    ' + '   '.join(letras))
 
     
-def posicao_valida(linha_escolhida, coluna_escolhida):
+def posicao_valida(linha_escolhida: int, coluna_escolhida: int) -> bool:
     """
     Verifica se a posição que o jogador escolheu está dentro do limite da matriz 8x8
         
     Parâmetros:
-        linha_escolhida
-        coluna_escolhida
+        linha_escolhida (int)
+        coluna_escolhida (int)
         
     Return:
         bool
@@ -86,14 +99,14 @@ def posicao_valida(linha_escolhida, coluna_escolhida):
     else:
         return False
 
-def mover_peca(tabuleiro, origem, destino): 
+def mover_peca(tabuleiro: list, origem: tuple, destino: tuple) -> bool: 
     """
     Atualiza o tabuleiro após os movimentos das peças
 
     Parâmetros:
-        tabuleiro
-        origem
-        destino
+        tabuleiro (lista): matrix 8x8 do jogo
+        origem (tupla): linha e coluna da peça
+        destino (tupla): linha e coluna do destino
     
     Return:
         bool
@@ -106,6 +119,3 @@ def mover_peca(tabuleiro, origem, destino):
     escolha = tabuleiro[linha_origem][coluna_origem] #lê a posição de origem da peça escolhida
     tabuleiro[linha_destino][coluna_destino] = escolha #coloca a peça na posição de destino
     tabuleiro[linha_origem][coluna_origem] = ' ' #esvazia a casa em que estava a peça antes
-
-if __name__ == "__main__":
-    main()    
