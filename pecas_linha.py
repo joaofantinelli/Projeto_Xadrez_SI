@@ -1,17 +1,17 @@
 from tabuleiro import posicao_valida
-
-# peças de movimento(Torre, Bispo e Dama)
-
-PECAS_PRETAS = ['♖', '♘', '♗', '♕', '♔', '♙']
-PECAS_BRANCAS = ['♜', '♞', '♝', '♛', '♚', '♟']
-TORRES = ('♖', '♜')
-BISPOS = ('♗', '♝')
-DAMAS = ('♕', '♛')
-
+from tabuleiro import pecas_pretas, pecas_brancas, torres, bispos, damas
 
 def caminho_livre(tabuleiro, origem, destino):
     """
     Verifica se não há peças bloqueando o caminho entre origem e destino.
+
+    Parâmetros:
+        tabuleiro (lista): matriz 8x8 do jogo
+        origem (tupla): linha e coluna da peça escolhida
+        destino (tupla): linha e coluna do destino
+
+    Return:
+        bool
     """
     linha_origem, coluna_origem = origem
     linha_destino, coluna_destino = destino
@@ -51,9 +51,17 @@ def caminho_livre(tabuleiro, origem, destino):
     return True
 
 
-def movimento_torre(tabuleiro, origem, destino):
+def movimento_torre(tabuleiro: list, origem: tuple, destino: tuple) -> bool:
     """
     Verifica se o movimento da torre é válido (linha reta e sem bloqueios).
+
+    Parâmetros:
+        tabuleiro (lista): matriz 8x8 do jogo
+        origem (tupla): linha e coluna da peça escolhida
+        destino (tupla): linha e coluna do destino
+
+    Return:
+        bool
     """
     linha_origem, coluna_origem = origem
     linha_destino, coluna_destino = destino
@@ -62,7 +70,7 @@ def movimento_torre(tabuleiro, origem, destino):
         return False
 
     peca_origem = tabuleiro[linha_origem][coluna_origem]
-    if peca_origem not in TORRES:
+    if peca_origem not in torres:
         return False
 
     if (linha_origem, coluna_origem) == (linha_destino, coluna_destino):
@@ -77,9 +85,17 @@ def movimento_torre(tabuleiro, origem, destino):
     return caminho_livre(tabuleiro, origem, destino)
 
 
-def movimento_bispo(tabuleiro, origem, destino):
+def movimento_bispo(tabuleiro: list, origem: tuple, destino: tuple) -> bool:
     """
     Verifica se o movimento do bispo é válido (diagonal e sem bloqueios).
+
+    Parâmetros:
+        tabuleiro (lista): matriz 8x8 do jogo
+        origem (tupla): linha e coluna da peça escolhida
+        destino (tupla): linha e coluna do destino
+
+    Return:
+        bool
     """
     linha_origem, coluna_origem = origem
     linha_destino, coluna_destino = destino
@@ -88,7 +104,7 @@ def movimento_bispo(tabuleiro, origem, destino):
         return False
 
     peca_origem = tabuleiro[linha_origem][coluna_origem]
-    if peca_origem not in BISPOS:
+    if peca_origem not in bispos:
         return False
 
     if (linha_origem, coluna_origem) == (linha_destino, coluna_destino):
@@ -103,9 +119,17 @@ def movimento_bispo(tabuleiro, origem, destino):
     return caminho_livre(tabuleiro, origem, destino)
 
 
-def movimento_dama(tabuleiro, origem, destino):
+def movimento_dama(tabuleiro: list, origem: tuple, destino: tuple) -> bool:
     """
     Verifica se o movimento da dama é válido (linha reta ou diagonal, sem bloqueios).
+    
+    Parâmetros:
+        tabuleiro (lista): matriz 8x8 do jogo
+        origem (tupla): linha e coluna da peça escolhida
+        destino (tupla): linha e coluna do destino
+
+    Return:
+        bool
     """
     linha_origem, coluna_origem = origem
     linha_destino, coluna_destino = destino
@@ -114,7 +138,7 @@ def movimento_dama(tabuleiro, origem, destino):
         return False
 
     peca_origem = tabuleiro[linha_origem][coluna_origem]
-    if peca_origem not in DAMAS:
+    if peca_origem not in damas:
         return False
 
     if (linha_origem, coluna_origem) == (linha_destino, coluna_destino):
