@@ -23,7 +23,7 @@ def movimento_peao(tabuleiro: list, origem: tuple, destino: tuple) -> bool:
     linha_destino, coluna_destino = destino
 
     #não roda a função se a posição escolhida for inválida
-    if not posicao_valida(linha_origem, coluna_origem) or not (linha_destino, coluna_destino):
+    if not posicao_valida(linha_origem, coluna_origem) or not posicao_valida(linha_destino, coluna_destino):
         return False
 
     #guarda a origem e o destino da peça
@@ -49,10 +49,10 @@ def movimento_peao(tabuleiro: list, origem: tuple, destino: tuple) -> bool:
 
     #CAPTURA NA DIAGONAL
     #pretas
-    if casa_origem == peoes[0] and (((diferenca_linha == 1) and (diferenca_coluna == 1)) or ((diferenca_linha == 1) and (diferenca_coluna == -1))) and casa_destino in peoes[1]:
+    if casa_origem == peoes[0] and (((diferenca_linha == 1) and (diferenca_coluna == 1)) or ((diferenca_linha == 1) and (diferenca_coluna == -1))) and casa_destino in pecas_brancas:
         captura = True 
     #brancas
-    elif casa_origem == peoes[1] and (((diferenca_linha == -1) and (diferenca_coluna == 1)) or ((diferenca_linha == -1) and (diferenca_coluna == -1))) and casa_destino in peoes[0]:
+    elif casa_origem == peoes[1] and (((diferenca_linha == -1) and (diferenca_coluna == 1)) or ((diferenca_linha == -1) and (diferenca_coluna == -1))) and casa_destino in pecas_pretas:
         captura = True
 
     #RETORNA A CONDIÇÃO CASO SEJA VERDADEIRA PARA O MAIN
