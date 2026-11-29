@@ -1,14 +1,7 @@
-from tabuleiro import posicao_valida
+from tabuleiro import posicao_valida, peoes, pecas_pretas, pecas_brancas
 #MÓDULO INTEGRANTE 4: peça e controle de turnos
 
-#VARIÁVEIS GLOBAIS
-peao_preto = '♙' #desenho que representa o peão preto dentro da matriz
-peao_branco = '♟' #desenho que representa o peão branco dentro da matriz
-
-pecas_pretas = ['♖', '♘', '♗', '♕', '♔', '♙'] #desenhos de todas as peças de cor preta
-pecas_brancas = ['♜', '♞', '♝', '♛', '♚', '♟'] #desenhos de todas as peças de cor branca
-
-def movimento_peao(tabuleiro, origem, destino):
+def movimento_peao(tabuleiro: list, origem: tuple, destino: tuple) -> bool:
     """
     Realiza os movimentos e capturas dos peões
     
@@ -30,7 +23,7 @@ def movimento_peao(tabuleiro, origem, destino):
     linha_destino, coluna_destino = destino
 
     #não roda a função se a posição escolhida for inválida
-    if not posicao_valida(linha_origem, coluna_origem, linha_destino, coluna_destino):
+    if not posicao_valida(linha_origem, coluna_origem) or not (linha_destino, coluna_destino):
         return False
 
     #guarda a origem e o destino da peça
@@ -42,13 +35,13 @@ def movimento_peao(tabuleiro, origem, destino):
     diferenca_coluna = coluna_destino - coluna_origem
 
    #AVANÇOS
-    if casa_origem == peao_preto and casa_destino == ' ': 
+    if casa_origem == peoes[0] and casa_destino == ' ': #peão preto
         if (diferenca_linha == 1) and (diferenca_coluna == 0): #avança uma casa
             avanco = True 
         elif linha_origem == 1 and (diferenca_linha == 2) and (diferenca_coluna == 0) and tabuleiro[linha_destino - 1][coluna_destino] == ' ': #avança duas casas
             avanco_duplo = True
 
-    if casa_origem == peao_branco and casa_destino == ' ': 
+    if casa_origem == peoes[1] and casa_destino == ' ': #peão branco
         if (diferenca_linha == -1) and (diferenca_coluna == 0): #avança uma casa
             avanco = True 
         elif linha_origem == 6 and (diferenca_linha == -2) and (diferenca_coluna == 0) and tabuleiro[linha_destino + 1][coluna_destino]  == ' ': #avança duas casas
@@ -56,10 +49,10 @@ def movimento_peao(tabuleiro, origem, destino):
 
     #CAPTURA NA DIAGONAL
     #pretas
-    if casa_origem == peao_preto and (((diferenca_linha == 1) and (diferenca_coluna == 1)) or ((diferenca_linha == 1) and (diferenca_coluna == -1))) and casa_destino in pecas_brancas:
+    if casa_origem == peoes[0] and (((diferenca_linha == 1) and (diferenca_coluna == 1)) or ((diferenca_linha == 1) and (diferenca_coluna == -1))) and casa_destino in peoes[1]:
         captura = True 
     #brancas
-    elif casa_origem == peao_branco and (((diferenca_linha == -1) and (diferenca_coluna == 1)) or ((diferenca_linha == -1) and (diferenca_coluna == -1))) and casa_destino in pecas_pretas:
+    elif casa_origem == peoes[1] and (((diferenca_linha == -1) and (diferenca_coluna == 1)) or ((diferenca_linha == -1) and (diferenca_coluna == -1))) and casa_destino in peoes[0]:
         captura = True
 
     #RETORNA A CONDIÇÃO CASO SEJA VERDADEIRA PARA O MAIN
@@ -68,7 +61,7 @@ def movimento_peao(tabuleiro, origem, destino):
     else:
         return False
 
-def promocao_peao(tabuleiro, destino): #Não estava no escopo inicial do projeto, porém quis acrescentar essa regra, pois faz parte das regras oficiais (Luana)
+def promocao_peao(tabuleiro: list, destino: tuple) -> None: #Função adicionada além do escopo inicial
     """
     Realiza a promoção do peão para que se torne a nova peça definida pelo usuário
     
@@ -83,15 +76,15 @@ def promocao_peao(tabuleiro, destino): #Não estava no escopo inicial do projeto
     casa_destino = tabuleiro[linha_destino][coluna_destino] #guarda a peça que foi para o destino escolhido
     
     #TROCA O PEÃO POR OUTRA PEÇA
-    if (linha_destino == 7 and casa_destino == peao_preto) or (linha_destino == 0 and casa_destino == peao_branco):
+    if (linha_destino == 7 and casa_destino == peoes[0]) or (linha_destino == 0 and casa_destino == peoes[1]):
         while True:
             try:
                 pergunta = int(input('Por qual peça você deseja trocar o peão?\nEscolha o número correspondente a peça:\nTorre = 1\nCavalo = 2\nBispo = 3\nDama = 4\nDigite a opção escolhida:'))
                 if 1 <= pergunta <= 4:
-                    if casa_destino == peao_preto:
+                    if casa_destino == peoes[0]:
                         tabuleiro[linha_destino][coluna_destino] = pecas_pretas[pergunta - 1] #muda para a peça escolhida
                         break
-                    elif casa_destino == peao_branco:
+                    elif casa_destino == peoes[1]:
                         tabuleiro[linha_destino][coluna_destino] = pecas_brancas[pergunta - 1]
                         break
                 else:
@@ -100,7 +93,7 @@ def promocao_peao(tabuleiro, destino): #Não estava no escopo inicial do projeto
             except ValueError: #mostra uma mensagem de erro caso a pessoa digite um caractere ou letra
                 print('Ops! Opção inválida! Digite um número de 1 a 4\n Opção escolhida:')
 
-def controlar_turno(tabuleiro, origem, turno): 
+def controlar_turno(tabuleiro: list, origem: tuple, turno: str) -> bool: 
     """
     Fiscaliza se a peça escolhida é da cor correspondente de acordo com o jogador do turno atual
     
@@ -122,7 +115,7 @@ def controlar_turno(tabuleiro, origem, turno):
     else:
         return False
     
-def trocar_turno(turno):
+def trocar_turno(turno: str) -> str:
     """
     Passa a vez para o próximo jogador
 
