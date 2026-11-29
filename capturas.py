@@ -1,18 +1,8 @@
-
 from tabuleiro import posicao_valida, mover_peca
-
+from tabuleiro import pecas_pretas, pecas_brancas, reis, cavalos
 # MÓDULO INTEGRANTE 3: Peças especiais e sistema de capturas
 
-# Listas das peças de acordo com as cores definidas no projeto
-PECAS_PRETAS = ['♖', '♘', '♗', '♕', '♔', '♙']
-PECAS_BRANCAS = ['♜', '♞', '♝', '♛', '♚', '♟']
-
-# Identificação das peças de movimento especial
-REIS = ('♔', '♚')
-CAVALOS = ('♘', '♞')
-
-
-def movimento_rei(tabuleiro, origem, destino):
+def movimento_rei(tabuleiro: list, origem: tuple, destino: tuple) -> bool:
     """
     Verifica se o movimento do rei é válido.
     O rei pode andar uma casa em qualquer direção.
@@ -41,7 +31,7 @@ def movimento_rei(tabuleiro, origem, destino):
     peca_origem = tabuleiro[linha_origem][coluna_origem]
 
     # Verifica se a peça escolhida é um rei
-    if peca_origem not in REIS:
+    if peca_origem not in reis:
         return False
 
     # Impede que a peça permaneça na mesma posição
@@ -59,7 +49,7 @@ def movimento_rei(tabuleiro, origem, destino):
         return False
 
 
-def movimento_cavalo(tabuleiro, origem, destino):
+def movimento_cavalo(tabuleiro: list, origem: tuple, destino: tuple) -> bool:
     """
     Verifica se o movimento do cavalo é válido.
     O cavalo realiza movimentos em formato de L.
@@ -88,7 +78,7 @@ def movimento_cavalo(tabuleiro, origem, destino):
     peca_origem = tabuleiro[linha_origem][coluna_origem]
 
     # Verifica se a peça escolhida é um cavalo
-    if peca_origem not in CAVALOS:
+    if peca_origem not in cavalos:
         return False
 
     # Calcula a quantidade de casas percorridas
@@ -112,7 +102,7 @@ def movimento_cavalo(tabuleiro, origem, destino):
         return False
 
 
-def mesma_cor(peca_origem, peca_destino):
+def mesma_cor(peca_origem: str, peca_destino: str) -> bool:
     """
     Verifica se duas peças pertencem à mesma cor.
 
@@ -125,11 +115,11 @@ def mesma_cor(peca_origem, peca_destino):
     """
 
     # Verifica se as duas peças são pretas
-    if peca_origem in PECAS_PRETAS and peca_destino in PECAS_PRETAS:
+    if peca_origem in pecas_pretas and peca_destino in pecas_pretas:
         return True
 
     # Verifica se as duas peças são brancas
-    elif peca_origem in PECAS_BRANCAS and peca_destino in PECAS_BRANCAS:
+    elif peca_origem in pecas_brancas and peca_destino in pecas_brancas:
         return True
 
     # Peças de cores diferentes ou casas vazias
@@ -137,7 +127,7 @@ def mesma_cor(peca_origem, peca_destino):
         return False
 
 
-def captura_permitida(tabuleiro, origem, destino):
+def captura_permitida(tabuleiro: list, origem: tuple, destino: tuple) -> bool:
     """
     Verifica se a captura é permitida considerando
     as posições e as cores das peças.
@@ -167,12 +157,12 @@ def captura_permitida(tabuleiro, origem, destino):
     peca_destino = tabuleiro[linha_destino][coluna_destino]
 
     # Verifica se existe uma peça válida na origem
-    if peca_origem not in PECAS_PRETAS + PECAS_BRANCAS:
+    if peca_origem not in pecas_pretas + pecas_brancas:
         return False
 
     # Verifica se existe uma peça válida no destino
     # Não existe captura quando a casa está vazia
-    if peca_destino not in PECAS_PRETAS + PECAS_BRANCAS:
+    if peca_destino not in pecas_pretas + pecas_brancas:
         return False
 
     # Impede a captura de peças da mesma cor
@@ -181,14 +171,14 @@ def captura_permitida(tabuleiro, origem, destino):
 
     # Impede a captura direta do rei adversário
     # No xadrez, o rei não pode ser capturado
-    if peca_destino in REIS:
+    if peca_destino in reis:
         return False
 
     # A captura é permitida quanto à ocupação e à cor
     return True
 
 
-def capturar_peca(tabuleiro, origem, destino):
+def capturar_peca(tabuleiro: list, origem: tuple, destino: tuple) -> bool:
     """
     Captura uma peça adversária e atualiza o tabuleiro.
 
