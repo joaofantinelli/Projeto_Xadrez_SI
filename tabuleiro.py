@@ -1,7 +1,7 @@
 #MÓDULO INTEGRANTE 1: tabuleiro
 #Variáveis globais
 #desenhos que representam cada uma das peças:
-peaos = ('♙','♟') 
+peoes = ('♙','♟') 
 torres = ('♖', '♜')
 cavalos = ('♘', '♞')
 bispos = ('♗', '♝')
