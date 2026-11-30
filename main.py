@@ -95,8 +95,8 @@ def jogar() -> None:
             print('Posição fora do tabuleiro.')
             continue
 
-        peca_origem = tabuleiro(origem[0], origem[1])
-        if peca_origem == '': #casa vazia
+        peca_origem = tabuleiro[origem[0]][ origem[1]]
+        if peca_origem == ' ': #casa vazia
             print('Não há peça nessa casa.')
             continue
 
@@ -119,8 +119,8 @@ def jogar() -> None:
             print('Origem e destino não podem ser iguais.')
             continue
 
-        peca_destino = tabuleiro(destino[0], destino[1])
-        if peca_destino != '' and mesma_cor(peca_origem, peca_destino):
+        peca_destino = tabuleiro[destino[0]][destino[1]]
+        if peca_destino != ' ' and mesma_cor(peca_origem, peca_destino):
             print('Você não pode capturar uma peça da mesma cor.')
             continue
 
@@ -128,9 +128,9 @@ def jogar() -> None:
             print('Movimento inválido para essa peça ou caminho bloqueado.')
             continue
 
-        if peca_destino != '':
+        if peca_destino != ' ':
             capturar_peca(tabuleiro, origem, destino)
-            print(f'Peça {peca_destino} capturada!')
+            print(f'Peça {peca_destino}  capturada!')
             
         else:
             mover_peca(tabuleiro, origem, destino)
