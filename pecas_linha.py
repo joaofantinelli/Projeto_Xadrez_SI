@@ -1,3 +1,4 @@
+# MÓDULO INTEGRANTE 2: peças de movimento linear
 from tabuleiro import posicao_valida
 from tabuleiro import pecas_pretas, pecas_brancas, torres, bispos, damas
 
