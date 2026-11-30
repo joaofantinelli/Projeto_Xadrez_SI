@@ -50,15 +50,15 @@ def movimento_valido_peca(tabuleiro: list, origem: tuple, destino: tuple) -> boo
     if peca in peoes:
         return movimento_peao(tabuleiro, origem, destino)
     if peca in torres:
-        return movimento_torre(tabuleiro, origem, destino) and caminho_livre(tabuleiro, origem destino)
+        return movimento_torre(tabuleiro, origem, destino) and caminho_livre(tabuleiro, origem, destino)
     if peca in cavalos:
-        return movimento_cavalo(tabuleiro, origem destino)
+        return movimento_cavalo(tabuleiro, origem, destino)
     if peca in bispos:
-        return movimento_bispo(tabuleiro, origem destino) and caminho_livre(tabuleiro, origem destino)
+        return movimento_bispo(tabuleiro, origem, destino) and caminho_livre(tabuleiro, origem, destino)
     if peca in damas:
-        return movimento_dama(tabuleiro, origem destino) and caminho_livre(tabuleiro, origem destino)
+        return movimento_dama(tabuleiro, origem, destino) and caminho_livre(tabuleiro, origem, destino)
     if peca in reis:
-        return movimento_rei(tabuleiro, origem destino)
+        return movimento_rei(tabuleiro, origem, destino)
 
     return False
     
