@@ -2,7 +2,7 @@
 from tabuleiro import posicao_valida
 from tabuleiro import pecas_pretas, pecas_brancas, torres, bispos, damas
 
-def caminho_livre(tabuleiro, origem, destino):
+def caminho_livre(tabuleiro: list, origem: tuple, destino: tuple) -> bool:
     """
     Verifica se não há peças bloqueando o caminho entre origem e destino.
 
