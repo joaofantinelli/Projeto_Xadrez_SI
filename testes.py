@@ -1,3 +1,4 @@
+#MÓDULO INTEGRANTE 4: testes automatizados e qualidade
 from tabuleiro import criar_tabuleiro, posicao_valida, mover_peca
 from tabuleiro import peoes, torres, cavalos, bispos, damas, reis
 from pecas_linha import movimento_torre, movimento_bispo, movimento_dama, caminho_livre
