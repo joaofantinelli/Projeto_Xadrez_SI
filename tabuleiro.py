@@ -46,8 +46,6 @@ def mostrar_tabuleiro(tabuleiro: list):
     Return:
         None
     """
-    if destino is None:
-        destinos = []
     # organização das letras (acima) e dos números que representam as coordenadas do tabuleiro
     letras = ('a','b','c','d','e','f','g','h')
     print('    ' + '   '.join(letras))
@@ -65,13 +63,8 @@ def mostrar_tabuleiro(tabuleiro: list):
 
             if casa != " ": 
                 linha_sequencia += casa #3°) acrescenta as peças na linha
-                if (linha, coluna) in destinos: #peça que pode ser capturada
-                    linha_sequencia += '* |'
-                else:
-                    linha_sequencia += '  |' #4°) coloca | para representar uma divisória entre as peças
+                linha_sequencia += '  |' #4°) coloca | para representar uma divisória entre as peças
             else: #casas vazias
-                if (linha, coluna) in destinos: #casa vazia permitida para a jogada
-                    linha_sequencia += '●●'
                 if (linha + coluna) % 2 == 0: #5°) casas brancas: linha + coluna = par, ex: [2][4] = 6
                     linha_sequencia += '▓▓'
                 else: #6°) casas pretas: a soma é ímpar
