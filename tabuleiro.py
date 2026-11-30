@@ -118,3 +118,5 @@ def mover_peca(tabuleiro: list, origem: tuple, destino: tuple) -> bool:
     escolha = tabuleiro[linha_origem][coluna_origem] #lê a posição de origem da peça escolhida
     tabuleiro[linha_destino][coluna_destino] = escolha #coloca a peça na posição de destino
     tabuleiro[linha_origem][coluna_origem] = ' ' #esvazia a casa em que estava a peça antes
+    
+    return True
