@@ -80,7 +80,7 @@ def jogar() -> None:
         mostrar_tabuleiro(tabuleiro) #tabuleiro atual
 
         #escolha da peça que será movida
-        entrada_origem = input(f'\nVez das {turno}. Qual peça você quer escolher? (ex: a2) ou 'sair':').strip().lower()
+        entrada_origem = input(f'\nVez das {turno}. Qual peça você quer escolher? (ex: a2) ou sair:').strip().lower()
         
         if entrada_origem == "sair": #encerra o jogo
             print('Partida encerrada.')
@@ -95,7 +95,7 @@ def jogar() -> None:
             print('Posição fora do tabuleiro.')
             continue
 
-        peca_origem = tabuleiro(origem[0], origem[1]):
+        peca_origem = tabuleiro(origem[0], origem[1])
         if peca_origem == '': #casa vazia
             print('Não há peça nessa casa.')
             continue
@@ -119,8 +119,8 @@ def jogar() -> None:
             print('Origem e destino não podem ser iguais.')
             continue
 
-        peca_destino = tabuleiro[destino[0][destino[1]]
-        if peca_destino |= '' and mesma_cor(peca_origem, peca_destino):
+        peca_destino = tabuleiro(destino[0], destino[1])
+        if peca_destino != '' and mesma_cor(peca_origem, peca_destino):
             print('Você não pode capturar uma peça da mesma cor.')
             continue
 
