@@ -4,240 +4,67 @@ from pecas_linha import movimento_torre, movimento_bispo, movimento_dama, caminh
 from capturas import movimento_rei, movimento_cavalo, mesma_cor, capturar_peca, captura_permitida
 from peao import movimento_peao, promocao_peao, controlar_turno, trocar_turno
 
-def texto_para_posicao(texto: str) -> tuple:
+def texto_para_posicao(texto: str) -> tuple | None:
     """
-    Converte a casa do tabuleiro na posição da matriz
+    Converte a notação do tabuleiro (ex: a2) para a posição na matriz (ex: (6, 0))
 
     Parâmetros:
         texto (str): casa escrita como letra (a-h) + número (1-8)
 
     Return:
-        tupla (linha, coluna) ou None
+        tupla | None
     """
-    if len(texto) != 2: #confere se o jogador digitou só 2 caracteres (a8)
+    if len(texto) != 2: #confere se o jogador digitou só 2 caracteres
         return None
-    letras = 'abcdefgh'
-    numeros = '12345678'
+    letras = 'abcdefgh' #colunas da esquerda para direita
+    numeros = '12345678' #linhas de baixo para cima
 
-    coluna = None #guarda a coluna encontrada
+    coluna = None 
     for i in range(8):
-        if texto[0] == letras[i]:
-            coluna = i
+        if texto[0] == letras[i]: #acha o índice da coluna (0-7) na matriz
+            coluna = i #a(0)|b(1)|c(2)|d(3)|e(4)|f(5)|g(6)|h(7)
 
-    linha = None #guarda a linha encontrada
-    for i in range(8)
-        if texto[1] == numeros[i]:
-            linha = 7 - i #linha da Dmatriz: 0(8)1(7)2(6)3(5)4(4)5(3)6(2)7(1)
-
-    if coluna is None or linha is None: #caso a letra ou número seja inválido
+    linha = None 
+    for i in range(8):
+        if texto[1] == numeros[i]: #converte 8-1 para o índice da linha 0-7 da matriz
+            linha = 7 - i #8(0)|7(1)|6(2)|5(3)|4(4)|3(5)|2(6)|1(7)
+    if coluna is None or linha is None: #caso seja inválido
         return None
 
     return (linha, coluna)
 
-def posicao_para_texto(posicao: tuple) -> str:
+def movimento_valido_peca(tabuleiro: list, origem: tuple, destino: tuple) -> bool:
     """
-    Converte uma posição da matriz em casa do tabuleiro
-
-    Parâmetros:
-        posicao (tupla): (linha, coluna)
-
-    Return:
-        str
-    """
-    letras = 'abcdefgh'
-    return letras[posicao[1]] + str(8 - posicao[0])
-
-def ler_jogada(entrada: str) -> tuple:
-    """
-    Lê o que o jogador digitou e separa em origem e destino. Tira da digitação os espaços, traços e vírgulas.
-
-    Parâmetros:
-        entrada (str): texto digitado
-
-    Return:
-        str
-    """
-    #deixa tudo minúsculo e retira espaços, traços e vírgulas
-    limpo = entrada.lower().replace(' ', '').replace('-', '').replace(',', '')
-    if len(limpo) != 4:
-        return None
-    origem = texto_para_posicao(limpo[0:2])
-    destino = texto_para_posicao(limpo[2:4])
-    if origem is None or destino is None:
-        return None
-    return (origem, destino)
-
-def nome_da_peca(peca: str) -> str:
-    """
-    Devolve o nome da peça
-
-    Parâmetros:
-        peca (str): desenho da peça
-
-    Return:
-        str
-    """
-    if peca in peoes:
-        return 'Peão'
-    if peca in torres:
-        return 'Torre'
-    if peca in cavalos:
-        return 'Cavalo'
-    if peca in bispos:
-        return 'Bispo'
-    if peca in damas:
-        return 'Dama'
-    if peca in reis:
-        return 'Rei'
-    return 'Casa vazia'
-
-def descrever_casa(tabuleiro: list, posicao: tuple) -> str:
-    """
-    Descreve a peça de uma casa
-
-    Parâmetros:
-        tabuleiro (lista): matriz 8x8 do jogo
-        posicao (tupla): linha e coluna
-
-    Return:
-        str
-    """
-    peca = tabuleiro[posicao[0]][posicao[1]] #guarda a peça que está na casa
-    return nome_da_peca(peca) + ' ' + peca + ' em ' + posicao_para_texto(posicao) #ex: Dama ♕ em h5
-
-def lista_de_casas(tabuleiro: list, destinos: list) -> str:
-    """
-    Escreve as casas permitidas para a peça de origem avançar em texto
-
-    Parâmetros:
-        tabuleiro (lista): matriz 8x8 do jogo
-        destinos (lista): posições (linha, coluna)
-
-    Return:
-        str
-    """
-    textos = []
-    for destino in destinos:
-        texto = posicao_para_texto(destino)
-        textos.append(texto)
-    return ", ".join(textos)
-
-def texto_do_xeque(tabuleiro: list, turno: str) -> str:
-    """
-    Mostra o aviso de xeque
+    Verifica se a peça na origem pode ir até o destino
     
     Parâmetros:
-        tabuleiro (lista): matriz 8x8 do jogo
-        turno (str): "brancas" ou "pretas" (quem está em xeque)
+        tabuleiro (lista): matriz 8x8 que guarda as peças e casas vazias
+        origem (tupla): guarda a posição da linha e coluna da peça escolhida
+        destino (tupla): guarda a posição da linha e coluna do destino da peça
 
     Return:
-        str: texto com 3 linhas
+        bool
     """
-    posicao_rei = achar_rei(tabuleiro, turno) #localiza o rei que está em xeque
-    atacantes = quem_ataca(tabuleiro, posicao_rei, trocar_turno(turno)) #localiza as peças que atacam o rei
-    textos = []
-    for atacante in atacantes:
-        textos.append(descrever_casa(tabuleiro, atacante))
-    linha1 = "*** XEQUE! O rei das " + turno + " (" + descrever_casa(tabuleiro, posicao_rei) + ") está sendo atacado. ***"
-    linha2 = "Quem ataca: " + ", ".join(textos)
-    linha3 = "Você precisa tirar o rei do xeque."
-    return linha1 + "\n" + linha2 + "\n" + linha3
+    peca = tabuleiro[origem[0]][origem[1]] #identifica qual peça está na casa
 
-def avisar_estado(tabuleiro: list, turno: str) -> str:
-    """
-    Avisa o jogador se o seu rei está em xeque  ou se a partida acabou
+    if peca in peoes:
+        return movimento_peao(tabuleiro, origem, destino)
+    if peca in torres:
+        return movimento_torre(tabuleiro, origem, destino) and caminho_livre(tabuleiro, origem destino)
+    if peca in cavalos:
+        return movimento_cavalo(tabuleiro, origem destino)
+    if peca in bispos:
+        return movimento_bispo(tabuleiro, origem destino) and caminho_livre(tabuleiro, origem destino)
+    if peca in damas:
+        return movimento_dama(tabuleiro, origem destino) and caminho_livre(tabuleiro, origem destino)
+    if peca in reis:
+        return movimento_rei(tabuleiro, origem destino)
 
-    Parâmetros:
-        tabuleiro (lista): matriz 8x8 do jogo
-        turno (str): "brancas" ou "pretas"
-
-    Return:
-        str: o estado (veja estado_da_partida)
-    """
-    estado = estado_da_partida(tabuleiro, turno)
-    vencedor = trocar_turno(turno)
-
-    if estado == "xeque-mate":
-        print()
-        print("#" * 50)
-        print(" XEQUE-MATE! O rei das " + turno + " não tem como escapar.")
-        print(" VITÓRIA DAS " + vencedor.upper() + "!")
-        print("#" * 50)
-    elif estado == "afogamento":
-        print()
-        print("#" * 50)
-        print(" EMPATE por afogamento: as " + turno + " não estão em xeque,")
-        print(" mas não têm nenhuma jogada permitida.")
-        print("#" * 50)
-    elif estado == "xeque":
-        print()
-        print(texto_do_xeque(tabuleiro, turno))
-    return estado
-
-def mostrar_opcoes(tabuleiro: list, turno: str, origem: tuple) -> list:
-    """
-    Mostra o tabuleiro destacando as casas para onde a peça escolhida pode ir
-
-    Parâmetros:
-        tabuleiro (lista): matriz 8x8 do jogo
-        turno (str): "brancas" ou "pretas"
-        origem (tupla): linha e coluna da peça escolhida
-
-    Return:
-        list: casas permitidas
-    """
-    peca = tabuleiro[origem[0]][origem[1]]
-    casa = posicao_para_texto(origem) #transforma a posição da peça em letra e número
-    if peca == " ":
-        print("Não existe peça em " + casa + ".")
-        return []
-    if not controlar_turno(tabuleiro, origem, turno):
-        print("A peça em " + casa + " não é das " + turno + ".")
-        return []
-
-    nome = descrever_casa(tabuleiro, origem)
-    destinos = casas_da_peca(tabuleiro, turno, origem) #recebe onde a peça pode ir
-    if len(destinos) == 0:
-        print(nome + " não tem para onde ir agora.")
-        return destinos
-
-    mostrar_tabuleiro(tabuleiro, destinos)
-    print("Peça escolhida: " + nome)
-    print("●● = casa livre permitida    * = captura permitida")
-    print("Casas permitidas: " + lista_de_casas(tabuleiro, destinos))
-    return destinos
-
-def pedir_destino(tabuleiro: list, turno: str, origem: tuple) -> tuple:
-    """
-    Depois que o jogador escolhe a peça, mostra as casas permitidas e pede o destino.
-
-    Parâmetros:
-        tabuleiro (lista): matriz 8x8 do jogo
-        turno (str): "brancas" ou "pretas"
-        origem (tupla): linha e coluna da peça escolhida
-
-    Return:
-        tupla (linha, coluna) do destino ou None
-    """
-    destinos = mostrar_opcoes(tabuleiro, turno, origem) #mostra as casas permitidas
-    if len(destinos) == 0:
-        return None
-
-    while True:
-        resposta = limpar_texto(input("Para qual casa? (ex: " + posicao_para_texto(destinos[0]) + ") ou 'voltar': "))
-        if resposta.lower() == "voltar":
-            return None
-        destino = texto_para_posicao(resposta)
-        if destino is None:
-            print("Casa não entendida. Digite letra + número, ex: " + posicao_para_texto(destinos[0]))
-        elif destino in destinos:
-            return destino
-        else:
-            print("Essa casa não é permitida. Escolha uma destas: " + lista_de_casas(tabuleiro, destinos))
-
+    return False
+    
 def jogar() -> None:
     """
-    Partida entre dois jogadores
+    Executa a partida entre os dois jogadores
 
     Parâmetros:
         sem parâmetros
@@ -245,48 +72,70 @@ def jogar() -> None:
     Return:
         None
     """
-    tabuleiro = criar_tabuleiro()
-    turno = "brancas"
+    tabuleiro = criar_tabuleiro() #tabuleiro inicial
+    turno = 'brancas' #regra: sempre começa pelas brancas
 
     while True:
         print()
-        mostrar_tabuleiro(tabuleiro)
-        estado = avisar_estado(tabuleiro, turno)
-        if estado == "xeque-mate" or estado == "afogamento":
-            print("Fim de jogo.")
-            return
-            
-        #recebe a jogada ou a casa da peça que o jogador quer mover
-        entrada = input("\nVez das " + turno + ". Digite a peça (ex: e2) para ver as casas permitidas,"
-                        + " a jogada (ex: e2 e4) ou 'sair': ")
-        #limpa a mensagem da entrada para ficar somente letra + número
-        limpo = entrada.lower().replace(' ', '').replace('-', '').replace(',', '')
-        if limpo == "sair":
-            print("Partida encerrada.")
-            return
-        #analisa se a mensagem veio certa
-        if len(limpo) == 2:
-            origem = texto_para_posicao(limpo)
-            if origem is None:
-                print("Casa não entendida. Digite letra + número, ex: e2")
-                continue
-            destino = pedir_destino(tabuleiro, turno, origem)
-            if destino is None:
-                continue
-            jogada = (origem, destino)
-        else: #recebe a jogada
-            jogada = ler_jogada(entrada)
-            if jogada is None:
-                print("Jogada não entendida. Digite a peça (ex: e2) ou a jogada inteira (ex: e2 e4)")
-                continue
-        #executa a jogada
-        sucesso, mensagem, capturada, turno_seguinte = executar_jogada(tabuleiro, turno, jogada[0], jogada[1])
-        if not sucesso:
-            print("Jogada inválida: " + mensagem)
+        mostrar_tabuleiro(tabuleiro) #tabuleiro atual
+
+        #escolha da peça que será movida
+        entrada_origem = input(f'\nVez das {turno}. Qual peça você quer escolher? (ex: a2) ou 'sair':').strip().lower()
+        
+        if entrada_origem == "sair": #encerra o jogo
+            print('Partida encerrada.')
+            break
+
+        origem = texto_para_posicao(entrada_origem)
+        if origem is None: #caso seja inválido 
+            print('Casa não entendida. Digite letra + número, ex: a2')
             continue
-        if capturada is not None:
-            print("Captura! Peça capturada: " + nome_da_peca(capturada) + " " + capturada)
-        turno = turno_seguinte
+
+        if not posicao_valida(origem[0], origem[1]): #checa limite
+            print('Posição fora do tabuleiro.')
+            continue
+
+        peca_origem = tabuleiro(origem[0], origem[1]):
+        if peca_origem == '': #casa vazia
+            print('Não há peça nessa casa.')
+            continue
+
+        if not controlar_turno(tabuleiro, origem, turno): #confere se a peça é de quem está jogando
+            print(f'Essa peça não é das {turno}.')
+            continue
+
+        #escolha da casa a onde a peça irá
+        entrada_destino = input('Para qual lugar você quer levar ela? (ex: b4)').strip().lower()
+
+        destino = texto_para_posicao(entrada_destino) 
+        if destino is None: #caso seja inválido
+            print('Destino inválido. Digite letra + número, ex: b4')
+            continue
+
+        if not posicao_valida(destino[0], destino[1]): #checa limite
+            continue
+
+        if origem == destino:
+            print('Origem e destino não podem ser iguais.')
+            continue
+
+        peca_destino = tabuleiro[destino[0][destino[1]]
+        if peca_destino |= '' and mesma_cor(peca_origem, peca_destino):
+            print('Você não pode capturar uma peça da mesma cor.')
+            continue
+
+        if not movimento_valido_peca(tabuleiro, origem, destino):
+            print('Movimento inválido para essa peça ou caminho bloqueado.')
+            continue
+
+        if peca_destino != '':
+            capturar_peca(tabuleiro, origem, destino)
+            print(f'Peça {peca_destino} capturada!')
+            
+        else:
+            mover_peca(tabuleiro, origem, destino)
+
+        turno = trocar_turno(turno) #passa a vez para o outro jogador
 
 def main() -> None:
     """
