@@ -134,7 +134,11 @@ def jogar() -> None:
             
         else:
             mover_peca(tabuleiro, origem, destino)
-
+       
+        #verifica se o peão chegou na última fileira
+        if peca_origem in peoes:
+            promocao_peao(tabuleiro, destino)
+            
         turno = trocar_turno(turno) #passa a vez para o outro jogador
 
 def main() -> None:
