@@ -17,7 +17,7 @@ def texto_para_posicao(texto: str) -> tuple | None:
     if len(texto) != 2: #confere se o jogador digitou só 2 caracteres
         return None
     letras = 'abcdefgh' #colunas da esquerda para direita
-    numeros = '12345678' #linhas de baixo para cima
+    numeros = '87654321' #linhas de baixo para cima
 
     coluna = None 
     for i in range(8):
@@ -27,7 +27,7 @@ def texto_para_posicao(texto: str) -> tuple | None:
     linha = None 
     for i in range(8):
         if texto[1] == numeros[i]: #converte 8-1 para o índice da linha 0-7 da matriz
-            linha = 7 - i #8(0)|7(1)|6(2)|5(3)|4(4)|3(5)|2(6)|1(7)
+            linha = i #8(0)|7(1)|6(2)|5(3)|4(4)|3(5)|2(6)|1(7)
     if coluna is None or linha is None: #caso seja inválido
         return None
 
