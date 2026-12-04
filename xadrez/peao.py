@@ -56,6 +56,7 @@ def movimento_peao(tabuleiro: list, origem: tuple, destino: tuple) -> bool:
         captura = True
 
     #RETORNA A CONDIÇÃO CASO SEJA VERDADEIRA PARA O MAIN
+    #return(avanco or avanco_duplo or captura)
     if avanco or avanco_duplo or captura:
         return True
     else:
